@@ -43,6 +43,8 @@ if (output) {
       '--import', fileURLToPath(import.meta.url),
       '--import', './tests/coverage/preload.mjs',
       '--test', './tests/economy.test.ts', './tests/coverage/ui-check.mjs',
+      './tests/coverage/corrupt-startup.mjs', './tests/coverage/denied-startup.mjs',
+      './tests/coverage/singular-startup.mjs', './tests/coverage/fresh-startup.mjs',
     ], { cwd: root, stdio: 'inherit', env: { ...process.env, ORCHARD_COVERAGE_DIR: out } });
     if (run.error) throw run.error;
     if (run.status !== 0) throw new Error('Lantern Orchard coverage cases did not pass.');

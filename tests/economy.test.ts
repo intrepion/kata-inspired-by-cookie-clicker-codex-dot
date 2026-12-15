@@ -12,6 +12,7 @@ test("gather then buy the first tender: 15 glow buys 0.5 per second", () => {
 
 import {
   advance,
+  earn,
   OFFLINE_MS,
   decode,
   buyImprovement,
@@ -141,4 +142,18 @@ test("a future-dated save grants no bonus but live automation resumes", () => {
   const restored = decode(JSON.stringify(s), 1000)!;
   assert.equal(restored.glow, 0);
   assert.equal(advance(restored, 2000), 0.5);
+});
+
+test("rejects nonfinite earnings and invalid dates without mutating the orchard", () => {
+  const s = fresh(1000);
+  const before = structuredClone(s);
+  for (const amount of [-1, NaN, Infinity]) earn(s, amount);
+  for (const timestamp of [-1, NaN, Infinity]) assert.equal(advance(s, timestamp), 0);
+  assert.deepEqual(s, before);
+});
+
+test("formats millions, billions, and nonfinite display values distinctly", () => {
+  assert.equal(format(1_000_000), "1.00M");
+  assert.equal(format(2_500_000_000), "2.50B");
+  assert.equal(format(Infinity), "Max");
 });
